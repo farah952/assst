@@ -1,2 +1,2 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://example.pages.dev' });
+export default defineConfig({ site: 'https://assst.sakhifarah952.workers.dev' });
