@@ -1,0 +1,10 @@
+---
+const { rezepte } = Astro.props;
+---
+<ul class="karten">{rezepte.map(({id,data:d})=>
+<li data-s={[d.titel,d.kategorie,...d.zutaten].join(' ').toLowerCase()}>
+<a href={`/rezepte/${id}`}>
+{d.bild ? <img src={d.bild} alt="" loading="lazy"> : <span class="ohne" aria-hidden="true"></span>}
+<h3>{d.titel}</h3></a>
+<p><span class="zeit">{d.minuten} Min.</span> {d.preis && <span class="preis">{d.preis.toFixed(2).replace('.',',')} €</span>}</p>
+</li>)}</ul>

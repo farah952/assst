@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Seite from '../../layouts/Seite.astro';
+import Karten from '../../components/Karten.astro';
+export async function getStaticPaths(){
+  const alle = await getCollection('rezepte');
+  return [['pasta','Pasta'],['haehnchen','Hähnchen'],['fruehstueck','Frühstück']].map(([name,titel])=>
+    ({params:{name},props:{titel,liste:alle.filter(r=>r.data.kategorie===titel)}}));
+}
+const { titel, liste } = Astro.props;
+---
+<Seite titel={titel}>
+<h1>{titel}</h1>
+{liste.length ? <Karten rezepte={liste} /> : <p>Hier gibt es noch keine Rezepte. <a href="/">Zu allen Rezepten</a></p>}
+</Seite>

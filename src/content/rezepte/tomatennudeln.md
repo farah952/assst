@@ -3,6 +3,7 @@ titel: "Tomatennudeln (Beispiel)"
 beschreibung: "Beispielrezept zum Ersetzen."
 minuten: 20
 portionen: 2
+vegetarisch: true
 kategorie: "Pasta"
 datum: 2026-12-30
 zutaten: ["200 g Nudeln", "400 g gehackte Tomaten", "1 Zwiebel", "1 EL Öl", "Salz"]
