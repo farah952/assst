@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Seite from '../../layouts/Seite.astro';
+export async function getStaticPaths(){
+  return (await getCollection('rezepte')).map(r=>({params:{id:r.id},props:{r}}));
+}
+const { r } = Astro.props; const d = r.data; const { Content } = await render(r);
+const ld = {'@context':'https://schema.org','@type':'Recipe',name:d.titel,description:d.beschreibung,
+  totalTime:`PT${d.minuten}M`,recipeYield:String(d.portionen),recipeCategory:d.kategorie,
+  recipeIngredient:d.zutaten, ...(d.bild && {image:new URL(d.bild,Astro.site).href})};
+---
+<Seite titel={d.titel} beschreibung={d.beschreibung}>
+<h1>{d.titel}</h1>
+<p><span class="zeit">{d.minuten} Minuten</span>, {d.portionen} Portionen {d.preis && <span class="preis">{d.preis.toFixed(2).replace('.',',')} € / Portion</span>}</p>
+{d.bild && <img src={d.bild} alt={d.titel}>}
+<h2>Zutaten</h2><ul>{d.zutaten.map(z=><li>{z}</li>)}</ul>
+<Content />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g,'\\u003c')} />
+</Seite>

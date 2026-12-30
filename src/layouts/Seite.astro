@@ -1,0 +1,42 @@
+---
+const { titel, beschreibung = 'Schnelle und günstige Rezepte für jeden Tag.' } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titel} | Schnell &amp; günstig</title>
+<meta name="description" content={beschreibung}>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+</head>
+<body>
+<header><a class="logo" href="/">Schnell &amp; günstig</a><nav><a href="/">Rezepte</a><a href="/ueber">Über uns</a></nav></header>
+<main><slot /></main>
+<footer><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>
+</body>
+</html>
+<style is:global>
+:root{--bg:#fbfcf8;--text:#17301f;--gruen:#1f6b42;--radies:#c4245c;--gelb:#ffe14d;--linie:#d5ded3}
+@media (prefers-color-scheme:dark){:root{--bg:#101c14;--text:#e8f0e6;--gruen:#7fd1a0;--radies:#ff7aa5;--linie:#2c4034}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.05rem/1.6 system-ui,sans-serif}
+header,main,footer{max-width:52rem;margin:auto;padding:1rem}
+header,footer,nav{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:3px solid var(--gruen)}
+a{color:var(--gruen)}
+h1,h2{font-family:Georgia,serif;line-height:1.2}
+h1{font-size:2.2rem}
+.logo{font:700 1.4rem Georgia,serif;text-decoration:none}
+.preis{background:var(--gelb);color:#17301f;padding:.1rem .5rem;font-weight:700;transform:rotate(-2deg);display:inline-block}
+.zeit{color:var(--radies);font-weight:700}
+.liste{list-style:none;padding:0}
+.liste li{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--linie)}
+.liste .zeit{font:700 1.5rem Georgia,serif}
+.liste h2{margin:0;font-size:1.3rem}
+.liste p{margin:.2rem 0}
+.filter{display:flex;gap:.5rem;flex-wrap:wrap}
+input,select{font:inherit;padding:.5rem;border:1px solid var(--linie);background:var(--bg);color:var(--text)}
+input{flex:1;min-width:12rem}
+img{max-width:100%;height:auto}
+footer{border-top:1px solid var(--linie);justify-content:flex-start}
+</style>

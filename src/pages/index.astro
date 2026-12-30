@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Seite from '../layouts/Seite.astro';
+const rezepte = (await getCollection('rezepte')).sort((a,b)=>b.data.datum-a.data.datum);
+const kategorien = [...new Set(rezepte.map(r=>r.data.kategorie))];
+---
+<Seite titel="Rezepte">
+<h1>Was kochst du heute in 30 Minuten?</h1>
+<div class="filter">
+<input id="q" type="search" placeholder="Zutat oder Gericht suchen" aria-label="Suche">
+<select id="k" aria-label="Kategorie"><option value="">Alle Kategorien</option>{kategorien.map(k=><option>{k}</option>)}</select>
+</div>
+<ul class="liste">{rezepte.map(({id,data:d})=>
+<li data-k={d.kategorie} data-s={[d.titel,...d.zutaten].join(' ').toLowerCase()}>
+<span class="zeit">{d.minuten}′</span>
+<div><h2><a href={`/rezepte/${id}`}>{d.titel}</a></h2><p>{d.beschreibung}</p>
+{d.preis && <span class="preis">{d.preis.toFixed(2).replace('.',',')} € / Portion</span>}</div>
+</li>)}</ul>
+<p id="leer" hidden>Kein Rezept gefunden. Probiere eine andere Zutat.</p>
+<script>
+const q=document.getElementById('q') as HTMLInputElement, k=document.getElementById('k') as HTMLSelectElement;
+function filtern(){let n=0;document.querySelectorAll<HTMLElement>('.liste li').forEach(li=>{
+const ok=li.dataset.s!.includes(q.value.toLowerCase())&&(!k.value||li.dataset.k===k.value);
+li.style.display=ok?'':'none';if(ok)n++;});document.getElementById('leer')!.hidden=n>0;}
+q.oninput=filtern;k.onchange=filtern;
+</script>
+</Seite>

@@ -1,0 +1,22 @@
+backend:
+  name: github
+  repo: DEIN-NAME/DEIN-REPO   # bitte ändern
+  branch: main
+media_folder: public/bilder
+public_folder: /bilder
+collections:
+  - name: rezepte
+    label: Rezepte
+    folder: src/content/rezepte
+    create: true
+    fields:
+      - {name: titel, label: Titel}
+      - {name: beschreibung, label: Beschreibung}
+      - {name: minuten, label: Minuten, widget: number, value_type: int}
+      - {name: portionen, label: Portionen, widget: number, value_type: int}
+      - {name: preis, label: "Preis pro Portion (€)", widget: number, value_type: float, required: false}
+      - {name: kategorie, label: Kategorie}
+      - {name: bild, label: Foto, widget: image, required: false}
+      - {name: datum, label: Datum, widget: datetime, type: date, format: YYYY-MM-DD}
+      - {name: zutaten, label: Zutaten, widget: list}
+      - {name: body, label: Zubereitung, widget: markdown}
